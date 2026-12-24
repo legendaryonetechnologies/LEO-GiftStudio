@@ -314,18 +314,18 @@ export function OrdersPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-cream-50 dark:bg-[#2b151e] border-b border-cream-200 dark:border-[#44222f]">
-                <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-burgundy-700 dark:text-cream-200">
-                  <th className="px-4 py-3">Ref ID</th>
-                  <th className="px-4 py-3">Customer</th>
-                  <th className="px-4 py-3">Template</th>
-                  <th className="px-4 py-3">Recipient Text</th>
-                  <th className="px-4 py-3">Reference</th>
-                  <th className="px-4 py-3">Finish</th>
-                  <th className="px-4 py-3">Qty</th>
-                  <th className="px-4 py-3">Deadline</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3 text-right">Total / Advance</th>
-                  <th className="px-4 py-3 text-right">Actions</th>
+                <tr className="text-left text-[11px] font-bold uppercase tracking-wide text-burgundy-700 dark:text-cream-200 whitespace-nowrap">
+                  <th className="px-3 py-2.5">Ref ID</th>
+                  <th className="px-3 py-2.5">Customer</th>
+                  <th className="px-3 py-2.5">Template</th>
+                  <th className="px-3 py-2.5">Recipient Text</th>
+                  <th className="px-3 py-2.5">Reference</th>
+                  <th className="px-3 py-2.5">Finish</th>
+                  <th className="px-3 py-2.5 text-center">Qty</th>
+                  <th className="px-3 py-2.5">Deadline</th>
+                  <th className="px-3 py-2.5">Status</th>
+                  <th className="px-3 py-2.5 text-right">Total / Advance</th>
+                  <th className="px-3 py-2.5 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-cream-100 dark:divide-[#3a1d28]">
@@ -333,38 +333,40 @@ export function OrdersPage() {
                   const overdue = isOverdue(o.deadline, o.status);
                   return (
                     <tr key={o.id} className="hover:bg-cream-50/70 dark:hover:bg-[#2b151e]/60">
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         <div className="font-mono text-xs font-semibold text-burgundy-900 dark:text-cream-100">
                           {o.refId}
                         </div>
-                        <StatusBadge status={o.priority} className="mt-1 text-[10px]" />
+                        <StatusBadge status={o.priority} className="mt-0.5 text-[10px]" />
                       </td>
-                      <td className="px-4 py-3 text-xs font-medium">{getCustomerName(o.customerId)}</td>
-                      <td className="px-4 py-3 text-xs">
-                        <div className="font-medium">{o.templateNameSnapshot}</div>
-                        <div className="text-[11px] font-mono opacity-70">{o.skuSnapshot}</div>
+                      <td className="px-3 py-2.5 text-xs font-medium min-w-[140px]">
+                        {getCustomerName(o.customerId)}
                       </td>
-                      <td className="px-4 py-3 text-xs max-w-[180px] truncate" title={o.recipientText}>
+                      <td className="px-3 py-2.5 text-xs min-w-[180px]">
+                        <div className="font-medium leading-snug">{o.templateNameSnapshot}</div>
+                        <div className="text-[11px] font-mono opacity-70 whitespace-nowrap">{o.skuSnapshot}</div>
+                      </td>
+                      <td className="px-3 py-2.5 text-xs max-w-[180px] truncate" title={o.recipientText}>
                         {o.recipientText}
                       </td>
-                      <td className="px-4 py-3 text-[11px] truncate max-w-[120px]">
+                      <td className="px-3 py-2.5 text-[11px] truncate max-w-[120px]">
                         {o.referenceFileName}
                       </td>
-                      <td className="px-4 py-3 text-xs">{o.finish}</td>
-                      <td className="px-4 py-3 text-xs font-semibold">{o.quantity}</td>
-                      <td className={`px-4 py-3 text-xs whitespace-nowrap ${overdue ? 'text-red-600 font-bold' : ''}`}>
+                      <td className="px-3 py-2.5 text-xs whitespace-nowrap">{o.finish}</td>
+                      <td className="px-3 py-2.5 text-xs font-semibold text-center">{o.quantity}</td>
+                      <td className={`px-3 py-2.5 text-xs whitespace-nowrap ${overdue ? 'text-red-600 font-bold' : ''}`}>
                         {formatDate(o.deadline, settings.dateFormat)}
                       </td>
-                      <td className="px-4 py-3">
+                      <td className="px-3 py-2.5 whitespace-nowrap">
                         <StatusBadge status={o.status} />
                       </td>
-                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                      <td className="px-3 py-2.5 text-right whitespace-nowrap">
                         <div className="text-xs font-semibold">{formatINR(o.totalAmount)}</div>
                         <div className="text-[10px] text-emerald-700 dark:text-emerald-300">
                           Adv: {formatINR(o.advance)}
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right whitespace-nowrap">
+                      <td className="px-3 py-2.5 text-right whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => setDetail(o)}

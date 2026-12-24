@@ -38,8 +38,8 @@ export function BrandLogo({ compact = false, className, invertText = false }: Br
           </div>
           <div
             className={cn(
-              'text-[10px] font-medium tracking-wide uppercase truncate',
-              invertText ? 'text-cream-200/75' : 'text-burgundy-600/75 dark:text-cream-300/70'
+              'text-[9.5px] font-medium tracking-normal uppercase whitespace-nowrap',
+              invertText ? 'text-cream-200/80' : 'text-burgundy-600/75 dark:text-cream-300/70'
             )}
           >
             Powered by Legendary One

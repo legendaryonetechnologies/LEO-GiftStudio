@@ -28,7 +28,7 @@
   html,
   body {
     @apply bg-[var(--surface-bg)] text-[var(--text-primary)] font-sans;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   * {

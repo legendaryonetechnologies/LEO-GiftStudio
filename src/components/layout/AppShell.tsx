@@ -228,11 +228,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen flex bg-cream-50 dark:bg-[#170b10]">
+    <div className="h-screen overflow-hidden flex bg-cream-50 dark:bg-[#170b10]">
       {/* Desktop Sidebar */}
       <aside
         className={cn(
-          'hidden lg:flex flex-col bg-burgundy-900 dark:bg-[#1f0c14] text-cream-50 border-r border-burgundy-800/80 dark:border-[#3c1a27] shrink-0 transition-all duration-200 sticky top-0 h-screen no-print',
+          'hidden lg:flex flex-col bg-burgundy-900 dark:bg-[#1f0c14] text-cream-50 border-r border-burgundy-800/80 dark:border-[#3c1a27] shrink-0 transition-all duration-200 h-full no-print',
           sidebarCollapsed ? 'w-[72px]' : 'w-64'
         )}
       >
@@ -302,7 +302,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       )}
 
       {/* Main area */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto overflow-x-hidden">
         {/* Top Header */}
         <header className="sticky top-0 z-30 h-16 bg-white/90 dark:bg-[#221017]/95 backdrop-blur border-b border-cream-200 dark:border-[#44222f] px-3 sm:px-6 flex items-center justify-between gap-3 no-print">
           <div className="flex items-center gap-3 min-w-0 flex-1">
@@ -555,7 +555,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </header>
 
         {/* Main Content */}
-        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">{children}</main>
+        <main className="flex-1 p-4 sm:p-5 w-full">{children}</main>
 
         {/* Subtle Footer */}
         <footer className="px-6 py-3 border-t border-cream-200 dark:border-[#3c1a27] text-[11px] text-burgundy-600/75 dark:text-cream-300/65 flex flex-wrap items-center justify-between gap-2 no-print">

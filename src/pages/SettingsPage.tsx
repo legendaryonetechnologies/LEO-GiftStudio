@@ -108,7 +108,7 @@ export function SettingsPage() {
       </div>
 
       {tab === 'business' && (
-        <form onSubmit={handleSave} className="studio-card p-5 space-y-5 max-w-4xl">
+        <form onSubmit={handleSave} className="studio-card p-5 space-y-5 w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="studio-label">Business Name</label>
@@ -282,7 +282,7 @@ export function SettingsPage() {
       )}
 
       {tab === 'data' && (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 w-full">
           <div className="studio-card p-5 space-y-3">
             <Database className="h-6 w-6 text-burgundy-700 dark:text-coral-300" />
             <h3 className="font-display font-semibold text-base">Export JSON Backup</h3>
